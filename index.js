@@ -695,7 +695,13 @@ app.get("/pair", async (req, res) => {
   }
 });
 
-app.get("/", (req, res) => res.send(`TEEBOT 01 Bot Engine is running (${sockets.size} connected)`));
+app.get("/health", (req, res) =>
+  res.json({ ok: true, connected: sockets.size })
+);
+
+app.get("/", (req, res) =>
+  res.sendFile(path.join(__dirname, "index.html"))
+);
 
 app.listen(PORT, () => {
   console.log(`TEEBOT 01 server listening on port ${PORT}`);
